@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and target preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "targetCompanyType": { "type": "string" },
+        "educationLevel": { "type": "string" },
+        "availableHoursPerWeek": { "type": "integer" },
+        "currentSkills": { "type": "array" },
+        "badges": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "CareerBlueprint": {
+      "title": "Career Blueprint",
+      "description": "A generated career roadmap and analysis result",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string" },
+        "educationLevel": { "type": "string" },
+        "availableHoursPerWeek": { "type": "integer" },
+        "targetCompanyType": { "type": "string" },
+        "readinessScore": { "type": "integer" },
+        "strengths": { "type": "array" },
+        "improvementAreas": { "type": "array" },
+        "existingSkills": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "recommendedTechnologies": { "type": "array" },
+        "prioritizedSkills": { "type": "array" },
+        "learningRoadmap": { "type": "array" },
+        "projects": { "type": "object" },
+        "interviewPrep": { "type": "object" },
+        "actionPlan": { "type": "object" },
+        "industryInsights": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "role", "readinessScore"]
+    },
+    "TrackedProgress": {
+      "title": "Tracked Progress",
+      "description": "Completed roadmap phases and projects for a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "blueprintId": { "type": "string" },
+        "completedRoadmapItems": { "type": "object" },
+        "completedProjects": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "blueprintId"]
+    },
+    "ChatRoom": {
+      "title": "Chat Room",
+      "description": "Conversation with career mentor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "messages": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document details"
+    },
+    "/blueprints/{blueprintId}": {
+      "schema": "CareerBlueprint",
+      "description": "History of generated career blueprints"
+    },
+    "/progress/{progressId}": {
+      "schema": "TrackedProgress",
+      "description": "Completion state of roadmaps and milestones"
+    },
+    "/chat_rooms/{roomId}": {
+      "schema": "ChatRoom",
+      "description": "Interactive mentor chat sessions"
+    }
+  }
+}
