@@ -1,7 +1,7 @@
 {
   "projectId": "civil-imagery-tsjh2",
   "appId": "1:903562010709:web:310ec91d52ec2d299434dc",
-  "apiKey": "AIzaSyDP-3b4RINeZY2Zi189OOAdLKqLhL-aEQw",
+  "apiKey": "YOUR_API_KEY"
   "authDomain": "civil-imagery-tsjh2.firebaseapp.com",
   "firestoreDatabaseId": "ai-studio-baa7303f-e2b0-40fa-905d-e5214ad21af2",
   "storageBucket": "civil-imagery-tsjh2.firebasestorage.app",
